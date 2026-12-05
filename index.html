@@ -167,6 +167,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
       <li><span>Sanford — Aeropuerto SFB</span><b>$120</b></li>
       <li><span>Tampa — Aeropuerto TPA</span><b>$140</b></li>
       <li><span>Jacksonville</span><b>$160</b></li>
+      <li><span>Jacksonville ida y vuelta — promo (incl. hasta 2 h de espera)</span><b>$280</b></li>
     </ul>
   </div>
 
@@ -174,7 +175,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
     <h3>Preguntas frecuentes</h3>
     <details><summary>¿Cómo pago mi viaje?</summary><p>Acordamos la forma de pago al confirmar por WhatsApp. El total se te dice antes de salir, sin sorpresas.</p></details>
     <details><summary>¿El precio es por persona o por viaje?</summary><p>Es por viaje: el carro completo para ti y tus acompañantes.</p></details>
-    <details><summary>¿Puedo pedir ida y vuelta?</summary><p>Sí. Elige “Ida y vuelta” al cotizar y dinos la fecha y hora del regreso.</p></details>
+    <details><summary>¿Puedo pedir ida y vuelta?</summary><p>Sí. Elige “Ida y vuelta” al cotizar y dinos la fecha y hora del regreso. Promo especial Jacksonville: ida y vuelta por $280 con hasta 2 horas de espera incluidas; la hora extra de espera es $20.</p></details>
   </div>
 
   <div class="dsec">
@@ -205,7 +206,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
             <option value="120" data-name="Ocala → Aeropuerto de Orlando (MCO)">Ocala → Aeropuerto Orlando MCO — desde $120</option>
             <option value="120" data-name="Ocala → Aeropuerto de Sanford (SFB)">Ocala → Aeropuerto Sanford SFB — desde $120</option>
             <option value="140" data-name="Ocala → Aeropuerto de Tampa (TPA)">Ocala → Aeropuerto Tampa TPA — desde $140</option>
-            <option value="160" data-name="Ocala → Jacksonville">Ocala → Jacksonville — desde $160</option>
+            <option value="160" data-name="Ocala → Jacksonville" data-jax="1">Ocala → Jacksonville — desde $160 · Ida y vuelta promo $280</option>
           </select></div>
           <div><label for="name">Tu nombre</label><input id="name" type="text" placeholder="Ej. María González" autocomplete="name"></div>
           <div><label for="from">¿Desde dónde te recogemos?</label><input id="from" type="text" placeholder="Dirección o lugar en Ocala"></div>
@@ -253,27 +254,41 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
 
   /* Formulario → WhatsApp */
   var route=document.getElementById('route'), est=document.getElementById('estimateText'), detail=document.getElementById('estimateDetail'), passengers=document.getElementById('passengers'), tripType=document.getElementById('tripType'), from=document.getElementById('from'), to=document.getElementById('to');
-  var currentTotal=null, currentDiscount=0;
+  var currentTotal=null, currentDiscount=0, currentJaxPromo=false;
   function passengerExtra(){
     var n=parseInt(passengers.value,10)||1;
     return n>2 ? (n-2)*5 : 0;
   }
   function computeEstimate(){
-    if(!route.value){ currentTotal=null; currentDiscount=0; return null; }
+    if(!route.value){ currentTotal=null; currentDiscount=0; currentJaxPromo=false; return null; }
     var base=parseInt(route.value,10);
     var extra=passengerExtra();
     var round=tripType.value==='Ida y vuelta';
-    var discount=(round && base>=50) ? 20 : 0;
-    var total= round ? (base*2)+extra-discount : base+extra;
-    currentTotal=total; currentDiscount=discount;
-    return {base:base, extra:extra, round:round, discount:discount, total:total};
+    var opt=route.options[route.selectedIndex];
+    var isJax=!!(opt && opt.dataset && opt.dataset.jax==='1');
+    var jaxPromo=round && isJax;
+    var discount=0, total=0;
+    if(jaxPromo){
+      discount=(base*2)-280;
+      total=280+extra;
+    } else {
+      discount=(round && base>=50) ? 20 : 0;
+      total= round ? (base*2)+extra-discount : base+extra;
+    }
+    currentTotal=total; currentDiscount=discount; currentJaxPromo=jaxPromo;
+    return {base:base, extra:extra, round:round, discount:discount, total:total, isJax:isJax, jaxPromo:jaxPromo};
   }
   function update(){
     var info=computeEstimate();
     if(info){
       est.textContent='Desde $'+info.total;
       if(detail){
-        if(info.round){
+        if(info.jaxPromo){
+          var jtxt='Jacksonville ida y vuelta $280 — incluye hasta 2 h de espera';
+          if(info.extra>0) jtxt+=' + $'+info.extra+' extra por pasajeros ('+passengers.value+' pasajeros) = $'+info.total;
+          jtxt+=' · Hora extra de espera: $20';
+          detail.textContent=jtxt;
+        } else if(info.round){
           var txt='Ida y vuelta $'+(info.base*2);
           if(info.extra>0) txt+=' + $'+info.extra+' extra por pasajeros ('+passengers.value+' pasajeros)';
           if(info.discount>0){ txt+=' − promo $'+info.discount+' = $'+info.total; }
@@ -306,7 +321,10 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
     var n=document.getElementById('notes').value.trim(); if(n) lines.push('Notas: '+n);
     if(route.value && currentTotal!==null){
       lines.push('Precio de referencia visto en la página: desde $'+currentTotal);
-      if(currentDiscount>0) lines.push('Promo ida y vuelta aplicada: −$'+currentDiscount);
+      if(currentJaxPromo){
+        lines.push('Promo Jacksonville ida y vuelta: $280 — incluye hasta 2 h de espera');
+        lines.push('Hora extra de espera (si pasa de 2 h): $20');
+      } else if(currentDiscount>0) lines.push('Promo ida y vuelta aplicada: −$'+currentDiscount);
     }
     window.open('https://wa.me/17864091761?text='+encodeURIComponent(lines.join('\n')),'_blank');
   });
