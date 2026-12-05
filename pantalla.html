@@ -28,7 +28,7 @@ h1{animation:fadeUp .9s ease .25s both}
 .tipov.open .tipbox{transform:none}
 .tipbox h2{font-size:23px;font-weight:800;margin-bottom:4px}
 .tipbox p{color:#cfe0f5;font-size:14.5px;margin-bottom:18px}
-.tipopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;margin-bottom:12px;color:#fff;cursor:pointer}
+.tipopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;margin-bottom:12px;color:#fff;cursor:default}
 .tipopt:active{transform:scale(.98)}
 .tipopt .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
 .tipopt .tt{font-size:17px;font-weight:800;line-height:1.15}
@@ -62,7 +62,6 @@ var b=document.getElementById("tipBtn");var ov=document.getElementById("tipOv");
 b.addEventListener("click",function(e){e.preventDefault();ov.classList.add("open")});
 document.getElementById("tipClose").addEventListener("click",function(){ov.classList.remove("open")});
 ov.addEventListener("click",function(e){if(e.target===ov){ov.classList.remove("open")}});
-document.getElementById("optCash").addEventListener("click",function(){var tag=document.getElementById("cashTag").textContent.trim();if(tag && tag.charAt(0)==="$" && tag.length>1){location.href="https://cash.app/"+tag}});
 });</script><script>
 var I18N={
 "t-sub":["Viajes Privados · Ocala, FL","Private Rides · Ocala, FL"],
@@ -82,9 +81,9 @@ if(!reduced){setInterval(function(){var els=document.querySelectorAll(".lx");els
  <div class="tipbox">
   <h2 class="lx" data-k="m-title">Dejar una propina</h2>
   <p class="lx" data-k="m-sub">Elige cómo quieres enviarla. ¡Gracias!</p>
-  <button class="tipopt" id="optCash"><span class="ic ic-cash">$</span><span><span class="tt">Cash App</span><br><span class="ts" id="cashTag">$HarveyArmas</span></span></button>
-  <button class="tipopt" id="optZelle"><span class="ic ic-zelle">Zelle</span><span><span class="tt">Zelle</span><br><span class="ts">(786) 409-1761</span></span></button>
-  <button class="tipopt" id="optApple"><span class="ic ic-apple"></span><span><span class="tt">Apple Cash</span><br><span class="ts">(786) 409-1761</span></span></button>
+  <div class="tipopt"><span class="ic ic-cash">$</span><span><span class="tt">Cash App</span><br><span class="ts" id="cashTag">$HarveyArmas</span></span></div>
+  <div class="tipopt"><span class="ic ic-zelle">Zelle</span><span><span class="tt">Zelle</span><br><span class="ts">(786) 409-1761</span></span></div>
+  <div class="tipopt"><span class="ic ic-apple"></span><span><span class="tt">Apple Cash</span><br><span class="ts">(786) 409-1761</span></span></div>
   <button class="tipx lx" data-k="m-close" id="tipClose">Cerrar</button>
  </div>
 </div>
