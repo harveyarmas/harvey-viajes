@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="light dark"/>
+<meta name="color-scheme" content="dark"/>
 <link rel="icon" href="apple-touch-icon.png"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="Harvey"/>
-<meta name="theme-color" content="#0a1a14"/>
+<meta name="theme-color" content="#07090D"/>
 
 <title>Harvey — Viajes Privados en Ocala, FL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,12 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAFAF7; --surface:#FFFFFF; --surface2:#FFF3D1; --ink:#101613; --muted:#48544D; --line:#E4E0CF;
-  --brand:#0B2E22; --brand2:#145943; --accent:#F2B705; --accent-ink:#1A1400; --wa:#1FAF57; --wa-ink:#fff;
-  --radius:18px; --shadow:0 14px 36px rgba(11,46,34,.13);
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0A120E; --surface:#131F19; --surface2:#1B2E25; --ink:#F4F1E6; --muted:#C2CFC6; --line:#2A4036; --brand:#F2B705; --brand2:#FFD23F; --shadow:0 14px 36px rgba(0,0,0,.45); }
+  color-scheme:dark;
+  --bg:#07090D; --surface:#10141B; --surface2:#1A2230; --ink:#ECEFF3; --muted:#A9B3C0; --line:#2A3444;
+  --brand:#0A1424; --brand2:#45A5FF; --accent:#C9A24D; --accent-ink:#171106; --wa:#1FAF57; --wa-ink:#fff;
+  --radius:18px; --shadow:0 14px 36px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -69,7 +67,7 @@ a{color:inherit}
 .dlist{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .dlist li{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px dashed var(--line);font-size:14.5px}
 .dlist li:last-child{border-bottom:0}
-.dlist b{font-family:"Plus Jakarta Sans";white-space:nowrap}
+.dlist b{font-family:"Plus Jakarta Sans";white-space:nowrap;color:var(--accent)}
 .dlist .svc-name{font-weight:700}
 .dlist .svc-name::before{content:"✓ ";color:var(--brand2);font-weight:900}
 @media (prefers-color-scheme: dark){.dlist .svc-name::before{color:var(--accent)}}
@@ -81,8 +79,8 @@ a{color:inherit}
 /* Principal — solo lo esencial */
 .hero{padding:22px 0 4px}
 .pill{display:inline-flex;gap:8px;align-items:center;background:var(--surface2);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--wa);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,175,87,.45)}50%{box-shadow:0 0 0 6px rgba(31,175,87,0)}}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--brand2);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(69,165,255,.45)}50%{box-shadow:0 0 0 6px rgba(69,165,255,0)}}
 .hero h1{font-size:clamp(32px,5.4vw,46px);letter-spacing:-.03em;margin:12px 0 6px}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--accent) 62%)}
 .lead{font-size:16.5px;color:var(--muted);max-width:52ch;margin:0}
@@ -101,7 +99,7 @@ section{padding:26px 0 4px}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 .sec-head p{color:var(--muted);max-width:62ch;margin:0;font-size:15px}
 .panel{background:var(--brand);color:#fff;border-radius:22px;padding:22px;margin-top:16px}
-@media (prefers-color-scheme: dark){.panel{background:#162A21;border:1px solid var(--line);color:var(--ink)}}
+@media (prefers-color-scheme: dark){.panel{background:#0B1526;border:1px solid var(--line);color:var(--ink)}}
 .panel h3{font-size:22px}
 .panel p{opacity:.92;margin:5px 0 0}
 label{font-weight:800;font-size:14px;display:block;margin:13px 0 6px}
@@ -110,17 +108,17 @@ textarea{min-height:78px;resize:vertical}
 .form-grid{display:grid;gap:0 14px}
 @media(min-width:720px){.form-grid{grid-template-columns:1fr 1fr}}
 .estimate{background:var(--surface);color:var(--ink);border-radius:16px;padding:14px 16px;margin-top:16px;border:1px solid var(--line)}
-.estimate b{font-size:25px;font-family:"Plus Jakarta Sans"}
+.estimate b{font-size:25px;font-family:"Plus Jakarta Sans";color:var(--accent)}
 .small{font-size:13px;color:var(--muted)}
 /* Otros lugares (destinos lejanos) */
 .far-grid{display:grid;gap:12px;margin-top:16px}
 @media(min-width:720px){.far-grid{grid-template-columns:1fr 1fr}}
-.far-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 6px 18px rgba(11,46,34,.06)}
+.far-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .far-card h3{font-size:19px;margin-bottom:6px}
 .far-rows{display:grid;gap:2px}
 .far-rows div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
 .far-rows div:last-child{border-bottom:0}
-.far-rows b{font-family:"Plus Jakarta Sans";white-space:nowrap}
+.far-rows b{font-family:"Plus Jakarta Sans";white-space:nowrap;color:var(--accent)}
 .far-card p{margin:8px 0 0;color:var(--muted);font-size:13.5px}
 footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font-size:14px}
 /* Aparición suave */
