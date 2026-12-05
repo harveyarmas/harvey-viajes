@@ -252,30 +252,45 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
   drawer.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click',closeDrawer); });
 
   /* Formulario → WhatsApp */
-  var route=document.getElementById('route'), est=document.getElementById('estimateText'), detail=document.getElementById('estimateDetail'), passengers=document.getElementById('passengers'), from=document.getElementById('from'), to=document.getElementById('to');
+  var route=document.getElementById('route'), est=document.getElementById('estimateText'), detail=document.getElementById('estimateDetail'), passengers=document.getElementById('passengers'), tripType=document.getElementById('tripType'), from=document.getElementById('from'), to=document.getElementById('to');
+  var currentTotal=null, currentDiscount=0;
   function passengerExtra(){
     var n=parseInt(passengers.value,10)||1;
     return n>2 ? (n-2)*5 : 0;
   }
-  function update(){
+  function computeEstimate(){
+    if(!route.value){ currentTotal=null; currentDiscount=0; return null; }
+    var base=parseInt(route.value,10);
     var extra=passengerExtra();
-    if(route.value){
-      var base=parseInt(route.value,10);
-      var total=base+extra;
-      est.textContent='Desde $'+total;
+    var round=tripType.value==='Ida y vuelta';
+    var discount=(round && base>=50) ? 20 : 0;
+    var total= round ? (base*2)+extra-discount : base+extra;
+    currentTotal=total; currentDiscount=discount;
+    return {base:base, extra:extra, round:round, discount:discount, total:total};
+  }
+  function update(){
+    var info=computeEstimate();
+    if(info){
+      est.textContent='Desde $'+info.total;
       if(detail){
-        if(extra>0){ detail.textContent='Base $'+base+' + $'+extra+' extra por pasajeros ('+passengers.value+' pasajeros)'; }
+        if(info.round){
+          var txt='Ida y vuelta $'+(info.base*2);
+          if(info.extra>0) txt+=' + $'+info.extra+' extra por pasajeros ('+passengers.value+' pasajeros)';
+          if(info.discount>0){ txt+=' − promo $'+info.discount+' = $'+info.total; }
+          else { txt+=' = $'+info.total+' · La promo de −$20 aplica en rutas desde $50'; }
+          detail.textContent=txt;
+        } else if(info.extra>0){ detail.textContent='Base $'+info.base+' + $'+info.extra+' extra por pasajeros ('+passengers.value+' pasajeros)'; }
         else { detail.textContent='Precio base para 1–2 pasajeros · 3 pasajeros: +$5 · 4 pasajeros: +$10'; }
       }
     } else {
       est.textContent='Cotización por WhatsApp';
       if(detail){
-        if(extra>0){ detail.textContent='Extra por pasajeros: +$'+extra+' ('+passengers.value+' pasajeros) — se suma al precio de la ruta'; }
-        else { detail.textContent='1–2 pasajeros: precio base · 3 pasajeros: +$5 · 4 pasajeros: +$10'; }
+        if(passengerExtra()>0){ detail.textContent='Extra por pasajeros: +$'+passengerExtra()+' ('+passengers.value+' pasajeros) — se suma al precio de la ruta · Promo ida y vuelta: −$20 en rutas desde $50'; }
+        else { detail.textContent='1–2 pasajeros: precio base · 3 pasajeros: +$5 · 4 pasajeros: +$10 · Promo ida y vuelta: −$20 en rutas desde $50'; }
       }
     }
   }
-  route.addEventListener('change',update); passengers.addEventListener('change',update); update();
+  route.addEventListener('change',update); passengers.addEventListener('change',update); tripType.addEventListener('change',update); update();
   document.getElementById('bookingForm').addEventListener('submit',function(e){
     e.preventDefault();
     var opt=route.options[route.selectedIndex];
@@ -289,7 +304,10 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
     lines.push('Pasajeros: '+document.getElementById('passengers').value);
     lines.push('Tipo: '+document.getElementById('tripType').value);
     var n=document.getElementById('notes').value.trim(); if(n) lines.push('Notas: '+n);
-    if(route.value) lines.push('Precio de referencia visto en la página: desde $'+route.value);
+    if(route.value && currentTotal!==null){
+      lines.push('Precio de referencia visto en la página: desde $'+currentTotal);
+      if(currentDiscount>0) lines.push('Promo ida y vuelta aplicada: −$'+currentDiscount);
+    }
     window.open('https://wa.me/17864091761?text='+encodeURIComponent(lines.join('\n')),'_blank');
   });
 
