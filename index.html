@@ -212,11 +212,11 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
           <div><label for="to">¿Hasta dónde vas?</label><input id="to" type="text" placeholder="Destino"></div>
           <div><label for="date">Fecha del viaje</label><input id="date" type="date"></div>
           <div><label for="time">Hora</label><input id="time" type="time"></div>
-          <div><label for="passengers">Pasajeros</label><select id="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 o más</option></select></div>
+          <div><label for="passengers">Pasajeros</label><select id="passengers"><option value="1">1 pasajero</option><option value="2">2 pasajeros</option><option value="3">3 pasajeros (+$5)</option><option value="4">4 pasajeros (+$10)</option></select></div>
           <div><label for="tripType">Tipo de viaje</label><select id="tripType"><option>Solo ida</option><option>Ida y vuelta</option></select></div>
         </div>
         <label for="notes">Notas (equipaje, silla de bebé, espera, etc.)</label><textarea id="notes" placeholder="Cuéntanos cualquier detalle importante…"></textarea>
-        <div class="estimate" id="estimateBox"><span class="small">Precio de referencia</span><br><b id="estimateText">Cotización por WhatsApp</b><div class="small">El precio final se confirma antes de tu viaje.</div></div>
+        <div class="estimate" id="estimateBox"><span class="small">Precio de referencia</span><br><b id="estimateText">Cotización por WhatsApp</b><div class="small" id="estimateDetail">1–2 pasajeros: precio base · 3 pasajeros: +$5 · 4 pasajeros: +$10</div><div class="small">El precio final se confirma antes de tu viaje.</div></div>
         <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px">
           <button class="btn btn-wa" type="submit" style="flex:1;min-width:220px">Enviar por WhatsApp →</button>
         </div>
@@ -252,12 +252,30 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
   drawer.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click',closeDrawer); });
 
   /* Formulario → WhatsApp */
-  var route=document.getElementById('route'), est=document.getElementById('estimateText'), from=document.getElementById('from'), to=document.getElementById('to');
-  function update(){
-    if(route.value){ est.textContent='Desde $'+route.value; }
-    else { est.textContent='Cotización por WhatsApp'; }
+  var route=document.getElementById('route'), est=document.getElementById('estimateText'), detail=document.getElementById('estimateDetail'), passengers=document.getElementById('passengers'), from=document.getElementById('from'), to=document.getElementById('to');
+  function passengerExtra(){
+    var n=parseInt(passengers.value,10)||1;
+    return n>2 ? (n-2)*5 : 0;
   }
-  route.addEventListener('change',update); update();
+  function update(){
+    var extra=passengerExtra();
+    if(route.value){
+      var base=parseInt(route.value,10);
+      var total=base+extra;
+      est.textContent='Desde $'+total;
+      if(detail){
+        if(extra>0){ detail.textContent='Base $'+base+' + $'+extra+' extra por pasajeros ('+passengers.value+' pasajeros)'; }
+        else { detail.textContent='Precio base para 1–2 pasajeros · 3 pasajeros: +$5 · 4 pasajeros: +$10'; }
+      }
+    } else {
+      est.textContent='Cotización por WhatsApp';
+      if(detail){
+        if(extra>0){ detail.textContent='Extra por pasajeros: +$'+extra+' ('+passengers.value+' pasajeros) — se suma al precio de la ruta'; }
+        else { detail.textContent='1–2 pasajeros: precio base · 3 pasajeros: +$5 · 4 pasajeros: +$10'; }
+      }
+    }
+  }
+  route.addEventListener('change',update); passengers.addEventListener('change',update); update();
   document.getElementById('bookingForm').addEventListener('submit',function(e){
     e.preventDefault();
     var opt=route.options[route.selectedIndex];
