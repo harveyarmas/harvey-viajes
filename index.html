@@ -112,6 +112,16 @@ textarea{min-height:78px;resize:vertical}
 .estimate{background:var(--surface);color:var(--ink);border-radius:16px;padding:14px 16px;margin-top:16px;border:1px solid var(--line)}
 .estimate b{font-size:25px;font-family:"Plus Jakarta Sans"}
 .small{font-size:13px;color:var(--muted)}
+/* Otros lugares (destinos lejanos) */
+.far-grid{display:grid;gap:12px;margin-top:16px}
+@media(min-width:720px){.far-grid{grid-template-columns:1fr 1fr}}
+.far-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 6px 18px rgba(11,46,34,.06)}
+.far-card h3{font-size:19px;margin-bottom:6px}
+.far-rows{display:grid;gap:2px}
+.far-rows div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.far-rows div:last-child{border-bottom:0}
+.far-rows b{font-family:"Plus Jakarta Sans";white-space:nowrap}
+.far-card p{margin:8px 0 0;color:var(--muted);font-size:13.5px}
 footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font-size:14px}
 /* Aparición suave */
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
@@ -172,10 +182,21 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
   </div>
 
   <div class="dsec">
+    <h3>Otros lugares</h3>
+    <ul class="dlist">
+      <li><span>Tallahassee — solo ida</span><b>$330</b></li>
+      <li><span>Tallahassee — ida y vuelta (precio especial)</span><b>$400</b></li>
+      <li><span>Miami — Aeropuerto MIA, solo ida</span><b>$500</b></li>
+      <li><span>Miami — ida y vuelta (precio especial)</span><b>$800</b></li>
+    </ul>
+    <p style="margin-top:7px">Destinos más lejos: el precio se confirma por WhatsApp antes de tu viaje.</p>
+  </div>
+
+  <div class="dsec">
     <h3>Preguntas frecuentes</h3>
     <details><summary>¿Cómo pago mi viaje?</summary><p>Acordamos la forma de pago al confirmar por WhatsApp. El total se te dice antes de salir, sin sorpresas.</p></details>
     <details><summary>¿El precio es por persona o por viaje?</summary><p>Es por viaje: el carro completo para ti y tus acompañantes.</p></details>
-    <details><summary>¿Puedo pedir ida y vuelta?</summary><p>Sí. Elige “Ida y vuelta” al cotizar y dinos la fecha y hora del regreso. Promo especial Jacksonville: ida y vuelta por $280 con hasta 2 horas de espera incluidas; la hora extra de espera es $20.</p></details>
+    <details><summary>¿Puedo pedir ida y vuelta?</summary><p>Sí. Elige “Ida y vuelta” al cotizar y dinos la fecha y hora del regreso. Promo especial Jacksonville: ida y vuelta por $280 con hasta 2 horas de espera incluidas; la hora extra de espera es $20. Tallahassee también tiene precio especial: $330 solo ida y $400 ida y vuelta. Miami: $500 solo ida y $800 ida y vuelta.</p></details>
   </div>
 
   <div class="dsec">
@@ -207,6 +228,8 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
             <option value="120" data-name="Ocala → Aeropuerto de Sanford (SFB)">Ocala → Aeropuerto Sanford SFB — desde $120</option>
             <option value="140" data-name="Ocala → Aeropuerto de Tampa (TPA)">Ocala → Aeropuerto Tampa TPA — desde $140</option>
             <option value="160" data-name="Ocala → Jacksonville" data-jax="1">Ocala → Jacksonville — desde $160 · Ida y vuelta promo $280</option>
+            <option value="330" data-name="Ocala → Tallahassee" data-tally="1">Ocala → Tallahassee — Solo ida $330 · Ida y vuelta $400</option>
+            <option value="500" data-name="Ocala → Aeropuerto de Miami (MIA)" data-miami="1">Ocala → Aeropuerto de Miami MIA — Solo ida $500 · Ida y vuelta $800</option>
           </select></div>
           <div><label for="name">Tu nombre</label><input id="name" type="text" placeholder="Ej. María González" autocomplete="name"></div>
           <div><label for="from">¿Desde dónde te recogemos?</label><input id="from" type="text" placeholder="Dirección o lugar en Ocala"></div>
@@ -222,6 +245,32 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
           <button class="btn btn-wa" type="submit" style="flex:1;min-width:220px">Enviar por WhatsApp →</button>
         </div>
       </form>
+    </div>
+  </section>
+
+  <section id="otros-lugares"><div class="sec-head"><div class="kicker">Otros lugares</div><h2>¿Vas más lejos? También te llevamos</h2><p>Destinos largos fuera de la lista principal. Elige la ruta en el formulario de arriba y la página te calcula el precio al instante.</p></div>
+    <div class="far-grid">
+      <div class="far-card">
+        <h3>Tallahassee</h3>
+        <div class="far-rows">
+          <div><span>Solo ida</span><b>$330</b></div>
+          <div><span>Ida y vuelta — precio especial</span><b>$400</b></div>
+        </div>
+        <p>Selecciona “Ocala → Tallahassee” en Ruta rápida y elige solo ida o ida y vuelta: el estimado se actualiza solo.</p>
+      </div>
+      <div class="far-card">
+        <h3>Miami — Aeropuerto MIA</h3>
+        <div class="far-rows">
+          <div><span>Solo ida</span><b>$500</b></div>
+          <div><span>Ida y vuelta — precio especial</span><b>$800</b></div>
+        </div>
+        <p>Selecciona “Ocala → Aeropuerto de Miami (MIA)” en Ruta rápida y elige solo ida o ida y vuelta: el estimado se actualiza solo.</p>
+      </div>
+      <div class="far-card">
+        <h3>¿Otro destino lejano?</h3>
+        <p style="margin-top:2px">Si tu ciudad no aparece, elige “Otra ruta / personalizada” en el formulario, escribe tu destino y te confirmamos el precio por WhatsApp antes de tu viaje, sin sorpresas.</p>
+        <div style="margin-top:12px"><a class="btn btn-wa" href="https://wa.me/17864091761?text=Hola%20Harvey%2C%20quiero%20cotizar%20un%20viaje%20a%20un%20destino%20lejano." target="_blank" rel="noopener" style="min-height:48px;font-size:15px">Preguntar por WhatsApp</a></div>
+      </div>
     </div>
   </section>
 </main>
@@ -254,29 +303,39 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
 
   /* Formulario → WhatsApp */
   var route=document.getElementById('route'), est=document.getElementById('estimateText'), detail=document.getElementById('estimateDetail'), passengers=document.getElementById('passengers'), tripType=document.getElementById('tripType'), from=document.getElementById('from'), to=document.getElementById('to');
-  var currentTotal=null, currentDiscount=0, currentJaxPromo=false;
+  var currentTotal=null, currentDiscount=0, currentJaxPromo=false, currentTallyPromo=false, currentMiamiPromo=false;
   function passengerExtra(){
     var n=parseInt(passengers.value,10)||1;
     return n>2 ? (n-2)*5 : 0;
   }
   function computeEstimate(){
-    if(!route.value){ currentTotal=null; currentDiscount=0; currentJaxPromo=false; return null; }
+    if(!route.value){ currentTotal=null; currentDiscount=0; currentJaxPromo=false; currentTallyPromo=false; currentMiamiPromo=false; return null; }
     var base=parseInt(route.value,10);
     var extra=passengerExtra();
     var round=tripType.value==='Ida y vuelta';
     var opt=route.options[route.selectedIndex];
     var isJax=!!(opt && opt.dataset && opt.dataset.jax==='1');
+    var isTally=!!(opt && opt.dataset && opt.dataset.tally==='1');
+    var isMiami=!!(opt && opt.dataset && opt.dataset.miami==='1');
     var jaxPromo=round && isJax;
+    var tallyPromo=round && isTally;
+    var miamiPromo=round && isMiami;
     var discount=0, total=0;
     if(jaxPromo){
       discount=(base*2)-280;
       total=280+extra;
+    } else if(tallyPromo){
+      discount=(base*2)-400;
+      total=400+extra;
+    } else if(miamiPromo){
+      discount=(base*2)-800;
+      total=800+extra;
     } else {
       discount=(round && base>=50) ? 20 : 0;
       total= round ? (base*2)+extra-discount : base+extra;
     }
-    currentTotal=total; currentDiscount=discount; currentJaxPromo=jaxPromo;
-    return {base:base, extra:extra, round:round, discount:discount, total:total, isJax:isJax, jaxPromo:jaxPromo};
+    currentTotal=total; currentDiscount=discount; currentJaxPromo=jaxPromo; currentTallyPromo=tallyPromo; currentMiamiPromo=miamiPromo;
+    return {base:base, extra:extra, round:round, discount:discount, total:total, isJax:isJax, jaxPromo:jaxPromo, isTally:isTally, tallyPromo:tallyPromo, isMiami:isMiami, miamiPromo:miamiPromo};
   }
   function update(){
     var info=computeEstimate();
@@ -288,6 +347,14 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
           if(info.extra>0) jtxt+=' + $'+info.extra+' extra por pasajeros ('+passengers.value+' pasajeros) = $'+info.total;
           jtxt+=' · Hora extra de espera: $20';
           detail.textContent=jtxt;
+        } else if(info.tallyPromo){
+          var ttxt='Tallahassee ida y vuelta $400 — precio especial fijo';
+          if(info.extra>0) ttxt+=' + $'+info.extra+' extra por pasajeros ('+passengers.value+' pasajeros) = $'+info.total;
+          detail.textContent=ttxt;
+        } else if(info.miamiPromo){
+          var mtxt='Miami ida y vuelta $800 — precio especial fijo';
+          if(info.extra>0) mtxt+=' + $'+info.extra+' extra por pasajeros ('+passengers.value+' pasajeros) = $'+info.total;
+          detail.textContent=mtxt;
         } else if(info.round){
           var txt='Ida y vuelta $'+(info.base*2);
           if(info.extra>0) txt+=' + $'+info.extra+' extra por pasajeros ('+passengers.value+' pasajeros)';
@@ -324,6 +391,10 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;colo
       if(currentJaxPromo){
         lines.push('Promo Jacksonville ida y vuelta: $280 — incluye hasta 2 h de espera');
         lines.push('Hora extra de espera (si pasa de 2 h): $20');
+      } else if(currentTallyPromo){
+        lines.push('Precio especial Tallahassee ida y vuelta: $400');
+      } else if(currentMiamiPromo){
+        lines.push('Precio especial Miami ida y vuelta: $800');
       } else if(currentDiscount>0) lines.push('Promo ida y vuelta aplicada: −$'+currentDiscount);
     }
     window.open('https://wa.me/17864091761?text='+encodeURIComponent(lines.join('\n')),'_blank');
