@@ -96,6 +96,7 @@ gbs.forEach(function(g){g.addEventListener("click",function(){gbs.forEach(functi
 var ytStatus=document.getElementById("ytStatus");var ytResults=document.getElementById("ytResults");
 function setYtStatus(key){if(!key){ytStatus.style.display="none";ytStatus.removeAttribute("data-k");return;}ytStatus.setAttribute("data-k",key);ytStatus.textContent=I18N[key][lang];ytStatus.style.display="block";}
 function hideResults(){ytResults.innerHTML="";ytResults.style.display="none";setYtStatus(null);}
+var decTa=document.createElement("textarea");function decEnt(s){if(!s)return "";decTa.innerHTML=s;return decTa.value;}
 function doSearch(){var q=(si.value||"").trim();if(!q){si.focus();return;}gbs.forEach(function(x){x.classList.remove("on")});st.classList.add("on");hideResults();setYtStatus("mu-searching");
 fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=6&q="+encodeURIComponent(q)+"&key="+YT_API_KEY)
 .then(function(r){return r.json();})
@@ -106,7 +107,7 @@ if(!items.length){setYtStatus("mu-noresults");return;}
 setYtStatus("mu-tap");ytResults.style.display="block";
 items.forEach(function(it){var vid=it.id.videoId;var sn=it.snippet||{};var row=document.createElement("button");row.type="button";row.className="ytr";
 var img=document.createElement("img");img.className="ytrimg";img.alt="";if(sn.thumbnails&&sn.thumbnails.default&&sn.thumbnails.default.url)img.src=sn.thumbnails.default.url;
-var tx=document.createElement("span");tx.className="ytrtx";var t1=document.createElement("span");t1.className="ytrt";t1.textContent=sn.title||"";var t2=document.createElement("span");t2.className="ytrc";t2.textContent=sn.channelTitle||"";tx.appendChild(t1);tx.appendChild(t2);row.appendChild(img);row.appendChild(tx);
+var tx=document.createElement("span");tx.className="ytrtx";var t1=document.createElement("span");t1.className="ytrt";t1.textContent=decEnt(sn.title||"");var t2=document.createElement("span");t2.className="ytrc";t2.textContent=decEnt(sn.channelTitle||"");tx.appendChild(t1);tx.appendChild(t2);row.appendChild(img);row.appendChild(tx);
 row.addEventListener("click",function(){ytResults.querySelectorAll(".ytr").forEach(function(x){x.classList.remove("on")});row.classList.add("on");fr.src="https://www.youtube-nocookie.com/embed/"+vid+"?autoplay=1&playsinline=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);setTimeout(applyVol,1600);});
 ytResults.appendChild(row);});
 })
