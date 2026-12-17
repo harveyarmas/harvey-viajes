@@ -327,7 +327,6 @@ input,select,textarea{background:rgba(4,8,15,.68)}
 <footer><div class="wrap" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between">
   <div><strong style="color:var(--ink);font-family:'Plus Jakarta Sans'">Harvey — Viajes Privados</strong> · Ocala, Florida</div>
   <div>WhatsApp: (786) 409-1761 · Precios “desde” — el total se confirma al reservar.</div>
-  <div style="flex-basis:100%;font-size:13px;line-height:1.6"><span class="lx" id="epic-text">Si quieres pedir viajes en la aplicación nueva de Epic Rides, utiliza este código:</span> <strong style="color:var(--ink);letter-spacing:.04em">5UAGEL8</strong> <button id="epicCopy" type="button" style="margin-left:4px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer"><span class="lx" id="epic-copy">Copiar</span></button> <span class="lx" id="epic-note">Harvey puede recibir un bono.</span></div>
 </div></footer>
 
 <script>
@@ -465,7 +464,7 @@ input,select,textarea{background:rgba(4,8,15,.68)}
 <script>
 (function(){
   /* Rotación de idioma del titular: igual que en pantalla.html (7 s, fundido ~1.1 s) */
-  var I18N={"t-h1":["\u00bfQuieres reservar <span class=\"hl\">viajes privados</span> con este conductor?","Want to book<br/><span class=\"hl\">private rides</span> with<br/>this driver?"],"epic-text":["Si quieres pedir viajes en la aplicaci\u00f3n nueva de Epic Rides, utiliza este c\u00f3digo:","If you\u2019d like to request rides in the new Epic Rides app, use this code:"],"epic-copy":["Copiar","Copy"],"epic-note":["Harvey puede recibir un bono.","Harvey may receive a bonus."]};
+  var I18N={"t-h1":["\u00bfQuieres reservar <span class=\"hl\">viajes privados</span> con este conductor?","Want to book<br/><span class=\"hl\">private rides</span> with<br/>this driver?"]};
   var lang=(location.search.indexOf("lang=en")>-1)?1:0;
   function applyLang(){for(var id in I18N){var el=document.getElementById(id);if(el)el.innerHTML=I18N[id][lang];}}
   if(lang===1)applyLang();
@@ -474,8 +473,6 @@ input,select,textarea{background:rgba(4,8,15,.68)}
   /* Botón «Otros lugares»: despliega u oculta la lista */
   var ob=document.getElementById('otrosBtn'), op=document.getElementById('otrosPanel');
   if(ob&&op){ob.addEventListener('click',function(){var open=op.hasAttribute('hidden');if(open){op.removeAttribute('hidden');}else{op.setAttribute('hidden','');}ob.setAttribute('aria-expanded',open?'true':'false');});}
-  var ec=document.getElementById('epicCopy');
-  if(ec){ec.addEventListener('click',function(){var done=function(){var t=document.getElementById('epic-copy');if(t)t.textContent='\u2713';};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('5UAGEL8').then(done).catch(function(){});}else{var a=document.createElement('textarea');a.value='5UAGEL8';document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}});}
 })();
 </script>
 </body>
